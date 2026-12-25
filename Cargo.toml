@@ -1,0 +1,35 @@
+[package]
+name = "maze-race"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.95"
+description = "Draw a maze, then race A*, Dijkstra and BFS through it."
+repository = "https://github.com/yudiyahrian/maze-race"
+publish = false
+
+[dependencies]
+eframe = { version = "0.38.1", default-features = false, features = ["glow"] }
+egui = { version = "0.38.1", default-features = false }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+eframe = { version = "0.38.1", default-features = false, features = ["glow", "wayland", "x11"] }
+
+[dev-dependencies]
+egui_kittest = { version = "0.38.1", default-features = false, features = ["eframe"] }
+
+[profile.release]
+opt-level = 2
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = "debuginfo"
+
+# The dependencies do the drawing. Optimise them in debug builds too, or the app feels slow.
+[profile.dev.package."*"]
+opt-level = 2
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
